@@ -6,6 +6,8 @@
 ![Dataset](https://img.shields.io/badge/Records-2%2C200-2E7D32)
 ![Crop classes](https://img.shields.io/badge/Crop%20classes-22-4CAF50)
 
+🔗 **GitHub repository:** [Smart Agriculture Crop-Yield Dashboard](https://github.com/neerukondaramalakshmi2005-dotcom/Smart_Agriculture_Crop-Yield-Dashboard)
+
 ## 🧭 Project Overview
 
 This project brings together an interactive Power BI report, its crop recommendation dataset, and a slide deck reviewing the report design and findings.
@@ -47,6 +49,17 @@ Averages calculated from the included CSV show:
 
 Values are dataset averages rounded to two decimal places. They describe this dataset and should not be read as universal agricultural prescriptions.
 
+## 🖼️ Dashboard Previews
+
+### Crop and soil overview
+![Crop and soil overview](Dashboard_Overview.png)
+
+### Weather and growing conditions
+![Weather and growing conditions](Dashboard_Weather.png)
+
+### Nutrient profile by crop
+![Nutrient profile by crop](Dashboard_Nutrients.png)
+
 ## 🧾 Dataset Fields
 
 The CSV contains **2,200 records** across **22 crop labels**, with **100 records per crop**.
@@ -81,5 +94,8 @@ The CSV contains **2,200 records** across **22 crop labels**, with **100 records
 ## ✅ Review Highlights
 
 The review presentation documents the report layout and recommends improving comparison visuals, replacing static helper tables with refreshable calculations, checking the temperature measure, and making the data source path portable before sharing.
+
+
+
 
 
