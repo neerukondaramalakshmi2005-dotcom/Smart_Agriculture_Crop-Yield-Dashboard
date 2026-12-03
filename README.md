@@ -1,185 +1,84 @@
-# Food Waste Redistribution System
+# 🌾 Smart Agriculture Dashboard
 
-A MySQL-based data analytics project that explores how surplus food can
-be recorded, stored, and redistributed from donors through collection
-centers to recipients. The project uses a relational database, an
-Entity--Relationship (ER) diagram, and SQL queries to analyze donations,
-stock, distribution, volunteer staffing, and expiry risk.
+> A Power BI dashboard for exploring crop recommendations through soil nutrients and climate conditions.
 
-## Project Overview
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?logo=powerbi&logoColor=black)
+![Dataset](https://img.shields.io/badge/Records-2%2C200-2E7D32)
+![Crop classes](https://img.shields.io/badge/Crop%20classes-22-4CAF50)
 
-Food businesses and organizations may have edible surplus food while
-charities and community groups need supplies. This project models the
-data needed to track food donations and distributions and uses SQL
-analysis to highlight operational patterns and improvement
-opportunities.
+## 📊 Project at a glance
 
-### Objectives
+This project brings together an interactive Power BI report, its crop recommendation dataset, and a slide deck reviewing the report design and findings.
 
--   Organize donor, food item, collection center, volunteer, recipient,
-    donation, and distribution data.
--   Record donation and distribution quantities and dates.
--   Analyze donor contributions and food-item quantities.
--   Review collection-center capacity and volunteer staffing.
--   Identify food items that have not been distributed and items
-    approaching expiry.
--   Practice SQL querying, joins, aggregations, views, and stored
-    procedures.
+| File | Description |
+| --- | --- |
+| [`smart_Agriculture DashBoard.pbit`](smart_Agriculture%20DashBoard.pbit) | Power BI report template |
+| [`Crop_recommendation.csv`](Crop_recommendation.csv) | Source dataset used by the report |
+| [`Smart_Agriculture_Dashboard_Review.pptx`](Smart_Agriculture_Dashboard_Review.pptx) | Dashboard review, findings, and improvement suggestions |
 
-## Technology Stack
+## 🧭 Dashboard pages
 
--   **Database:** MySQL
--   **Language:** SQL
--   **Database concepts:** DDL, DML, DQL, primary keys, foreign keys,
-    constraints, joins, aggregate functions, subqueries, views, and
-    stored procedures
--   **Documentation and design:** PowerPoint project presentation and ER
-    diagram
-
-## Database Schema
-
-The database is named `food_waste_redistribution` and contains eight
-tables:
-
-  -----------------------------------------------------------------------
-  Table                               Purpose
-  ----------------------------------- -----------------------------------
-  `DONORS`                            Stores donor details and donor type
-
-  `COLLECTION_CENTERS`                Stores center names, locations, and
-                                      capacities
-
-  `FOOD_ITEMS`                        Stores food names, categories,
-                                      quantities, expiry dates, status,
-                                      and center references
-
-  `DONATIONS`                         Records donors' food donations,
-                                      quantities, and dates
-
-  `VOLUNTEERS`                        Stores volunteer details and
-                                      assigned collection centers
-
-  `RECIPIENTS`                        Stores recipient organization
-                                      details and addresses
-
-  `DISTRIBUTIONS`                     Records distribution dates,
-                                      recipients, centers, and status
-
-  `DISTRIBUTION_DETAILS`              Records food items and quantities
-                                      included in each distribution
-  -----------------------------------------------------------------------
-
-Primary keys uniquely identify records, while foreign keys connect
-related tables.
-
-## Files in This Repository
-
-Suggested repository layout:
-
-``` text
-Food-Waste-Redistribution-System/
-├── README.md
-├── SQL_Queries.txt
-├── ER_Diagram.png
-└── Food_Waste_Redistribution_Analytics.pptx
+```mermaid
+flowchart LR
+    A[🌿 Overview] --> B[🌦️ Weather Analysis]
+    B --> C[🧪 Crop Recommender]
+    D[Crop slicer] -. filters .-> A
+    D -. filters .-> B
+    D -. filters .-> C
 ```
 
--   **`SQL_Queries.txt`** --- database creation, table definitions,
-    sample data, analytical queries, a reporting view, and stored
-    procedures.
--   **`ER_Diagram.png`** --- visual representation of the entities,
-    attributes, relationships, and cardinalities.
--   **`Food_Waste_Redistribution_Analytics.pptx`** --- project overview,
-    analytical findings, methodology, limitations, and future
-    improvements.
+| Page | What it shows | Suggested visual types |
+| --- | --- | --- |
+| 🌿 **Overview** | Total records, average conditions, and crop-wise nutrient comparisons | KPI cards, clustered columns, donut chart, crop slicer |
+| 🌦️ **Weather Analysis** | Rainfall, humidity, temperature, and crop comparisons | Column chart, scatter chart, crop slicer |
+| 🧪 **Crop Recommender** | Crop conditions, nutrient information, and summary findings | Cards, crop comparison table, written insights |
 
-Rename the uploaded files to match the names above if you want to use
-this exact layout.
+## 🔎 Example findings
 
-## SQL Analysis Included
+Averages calculated from the included CSV show:
 
-The SQL work demonstrates:
+- 🟤 **Highest average nitrogen:** cotton — **117.77**
+- 🟣 **Highest average phosphorus:** apple — **134.22**
+- 🟠 **Highest average potassium:** grapes — **200.11**
+- 🌧️ **Highest average rainfall:** rice — **236.18**
+- ☀️ **Lowest average rainfall:** muskmelon — **24.69**
+- 💧 **Highest average humidity:** coconut — **94.84**
+- 🌡️ **Highest average temperature:** papaya — **33.72**
 
--   Listing donors, recipients, food items, and collection centers.
--   Calculating total, average, maximum, and minimum donation
-    quantities.
--   Summarizing donations by donor and food item.
--   Joining donors with donations and recipients with distribution
-    records.
--   Calculating distributed quantities by food item and recipient.
--   Counting volunteers at each collection center.
--   Using `GROUP BY`, `HAVING`, `ORDER BY`, and `LIMIT`.
--   Using a subquery to compare donations against the average.
--   Creating a `food_distribution_summary` view.
--   Using stored procedures to retrieve food-related information.
+Values are dataset averages rounded to two decimal places. They describe this dataset and should not be read as universal agricultural prescriptions.
 
-## Sample Findings
+## 🗂️ Dataset fields
 
-Based on the sample data included with the project:
+The CSV contains **2,200 records** across **22 crop labels**, with **100 records per crop**.
 
--   **1,250 units** are recorded as donated.
--   **360 units** are recorded as distributed.
--   The distribution-to-donation ratio is approximately **28.8%** (360 ÷
-    1,250).
--   Rice is the highest donated food item in the sample, with **500
-    units**.
--   The sample includes **5 donors**, **5 recipients**, **4 collection
-    centers**, and **8 volunteers**.
--   The SQL analysis identifies Milk as a food item with no distribution
-    detail record in the sample data.
+| Field | Description |
+| --- | --- |
+| `N` | Nitrogen value |
+| `P` | Phosphorus value |
+| `K` | Potassium value |
+| `temperature` | Temperature value |
+| `humidity` | Humidity value |
+| `ph` | Soil pH value |
+| `rainfall` | Rainfall value |
+| `label` | Recommended crop name |
 
-These figures describe the project's sample dataset and should not be
-interpreted as real-world operating statistics.
+> **Note:** The dataset does not document the units or rainfall aggregation period for every field. Confirm the original dataset documentation before interpreting the values as fertilizer application rates or annual rainfall.
 
-## How to Run
+## 🚀 Open the dashboard
 
-1.  Install MySQL Server and a MySQL client.
-2.  Download or clone this repository.
-3.  Open the SQL file in your MySQL client.
-4.  Review the script before executing it. The script includes
-    `DROP DATABASE IF EXISTS food_waste_redistribution`, which deletes
-    an existing database with that name before recreating it.
-5.  Execute the SQL script to create the database, tables, sample data,
-    and analytical objects.
-6.  Run the SELECT queries to inspect the results.
+1. Download or clone this repository.
+2. Open `smart_Agriculture DashBoard.pbit` in **Power BI Desktop**.
+3. If prompted, select `Crop_recommendation.csv` as the data source.
+4. If Power BI cannot find the CSV, update the source path in Power Query and refresh the report.
+5. Save a `.pbix` copy to keep your changes.
 
-> **Important:** Back up any existing database with the same name before
-> running the script, because the setup script drops and recreates it.
+## 🛠️ Built with
 
-## Current Limitations
+- Microsoft Power BI Desktop
+- Power BI template (`.pbit`)
+- CSV crop recommendation dataset
 
-The project presentation identifies several areas for improvement:
+## 📝 Review highlights
 
--   Automatically reduce food stock when distributions are recorded.
--   Add automatic expiry alerts.
--   Allow recipients to submit requests and match requests with
-    available food.
--   Record pickups and food-safety checks.
--   Strengthen data integrity with additional constraints and indexes.
--   Add role-based permissions and an audit log.
+The review presentation documents the report layout and recommends improving comparison visuals, replacing static helper tables with refreshable calculations, checking the temperature measure, and making the data source path portable before sharing.
 
-## Future Enhancements
-
--   Add database triggers or transactions to keep stock quantities
-    synchronized.
--   Create scheduled expiry alerts and additional request, pickup,
-    verification, and expiry tables.
--   Build a web or mobile application with a REST API.
--   Add SMS or WhatsApp notifications and dashboards using Power BI or
-    Tableau.
--   Explore pickup-route optimization, demand forecasting, QR-code
-    verification, and multi-city deployment.
-
-## Learning Outcomes
-
-This project provides practical experience with relational database
-design, ER modeling, SQL data manipulation, analytical queries, joins,
-aggregation, views, and stored procedures. It also demonstrates how
-database analysis can support better food redistribution planning.
-
-## Author
-
-**Your Name**\
-Add your name, course, institution, and project links here if you want
-to personalize this repository.
-"# Smart_Agriculture_Crop-Yield-Dashboard" 
